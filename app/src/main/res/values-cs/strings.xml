@@ -554,7 +554,7 @@
     <string name="conversation_event_ephemeral_messages_enabled">Mizející zprávy byly povoleny</string>
     <string name="conversation_event_ephemeral_messages_lifetime_changed">Doba platnosti mizejících zpráv je nyní %s</string>
     <string name="conversation_event_security_event_lime_identity_key_changed">Klíč identity LIME byl změněn pro %s</string>
-    <string name="conversation_event_security_event_man_in_the_middle_detected">Detekován útok typu MIM (man-in-the-middle) pro %s</string>
+    <string name="conversation_event_security_event_man_in_the_middle_detected">Detekován útok typu MitM (man-in-the-middle) pro %s</string>
     <string name="conversation_event_subject_changed">nový předmět: %s</string>
     <string name="conversation_details_media_documents_title">Média a dokumenty</string>
     <string name="conversation_media_list_title">Sdílená média</string>
@@ -740,7 +740,7 @@
     <string name="welcome_carousel_skip"><u>Přeskočit</u></string>
     <string name="assistant_forgotten_password"><u>Zapomenuté heslo?</u></string>
     <string name="call_zrtp_sas_validation_skip"><u>Přeskočit</u></string>
-    <string name="conversation_message_meeting_cancelled_label"><b>Schůzka byla zrušena</b></string>
+    <string name="conversation_message_meeting_cancelled_label"><b>Schůzka byla zrušena!</b></string>
     <string name="content_description_trusted_contact_icon">Kontakt je důvěryhodný</string>
     <string name="content_description_not_trusted_contact_icon">Kontakt není důvěryhodný!</string>
     <string name="content_description_contact_online">Kontakt je dostupný</string>
