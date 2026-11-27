@@ -145,6 +145,9 @@ class CoreContext
 
     private var keepAliveServiceStarted = false
 
+    private var newBluetoothDeviceDetected = false
+    private var newHeadsetDeviceDetected = false
+
     private lateinit var proximityWakeLock: PowerManager.WakeLock
 
     @SuppressLint("HandlerLeak")
@@ -155,8 +158,6 @@ class CoreContext
         override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
             if (!addedDevices.isNullOrEmpty()) {
                 Log.i("$TAG [${addedDevices.size}] new device(s) have been added:")
-                var atLeastOneNewDeviceIsBluetooth = false
-                var atLeastOneNewDeviceIsHeadset = false
                 for (device in addedDevices) {
                     Log.i(
                         "$TAG Added device [${device.productName}] with ID [${device.id}] and type [${device.type}]"
@@ -164,29 +165,15 @@ class CoreContext
 
                     when (device.type) {
                         AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_BLE_HEADSET, AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_HEARING_AID, AudioDeviceInfo.TYPE_BLE_HEARING_AID -> {
-                            atLeastOneNewDeviceIsBluetooth = true
+                            newBluetoothDeviceDetected = true
                         }
 
                         AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_WIRED_HEADSET -> {
-                            atLeastOneNewDeviceIsHeadset = true
+                            newHeadsetDeviceDetected = true
                         }
                         else -> {}
                     }
                 }
-
-                Log.i("$TAG Reloading sound devices in 500ms")
-                postOnCoreThreadDelayed({
-                    Log.i("$TAG Reloading sound devices")
-                    core.reloadSoundDevices()
-
-                    if (atLeastOneNewDeviceIsBluetooth && core.callsNb > 0 && corePreferences.routeAudioToBluetoothWhenPossible) {
-                        Log.i("$TAG It seems a bluetooth device is now available, trying to route audio to it")
-                        AudioUtils.routeAudioBluetoothOrHearingAid()
-                    } else if (atLeastOneNewDeviceIsHeadset && core.callsNb > 0) {
-                        Log.i("$TAG It seems a headset or headphones device is now available, trying to route audio to it")
-                        AudioUtils.routeAudioToHeadset()
-                    }
-                }, 500)
             }
         }
 
@@ -199,12 +186,6 @@ class CoreContext
                         "$TAG Removed device [${device.id}][${device.productName}][${device.type}]"
                     )
                 }
-
-                Log.i("$TAG Reloading sound devices in 500ms")
-                postOnCoreThreadDelayed({
-                    Log.i("$TAG Reloading sound devices")
-                    core.reloadSoundDevices()
-                }, 500)
             }
         }
     }
@@ -457,6 +438,17 @@ class CoreContext
         @WorkerThread
         override fun onAudioDevicesListUpdated(core: Core) {
             Log.i("$TAG Available audio devices list was updated")
+
+            if (newBluetoothDeviceDetected && core.callsNb > 0 && corePreferences.routeAudioToBluetoothWhenPossible) {
+                Log.i("$TAG It seems a bluetooth device is now available, trying to route audio to it")
+                AudioUtils.routeAudioBluetoothOrHearingAid()
+            } else if (newHeadsetDeviceDetected && core.callsNb > 0) {
+                Log.i("$TAG It seems a headset or headphones device is now available, trying to route audio to it")
+                AudioUtils.routeAudioToHeadset()
+            }
+
+            newBluetoothDeviceDetected = false
+            newHeadsetDeviceDetected = false
         }
 
         @WorkerThread
