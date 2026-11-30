@@ -91,6 +91,8 @@ class SettingsViewModel
 
     val autoRecordCalls = MutableLiveData<Boolean>()
 
+    val enableVuMeters = MutableLiveData<Boolean>()
+
     val showRingtonePickerEvent = MutableLiveData<Event<Uri?>>()
 
     val callRedirectionService = MutableLiveData<Boolean>()
@@ -269,7 +271,6 @@ class SettingsViewModel
     val fileSharingServerUrl = MutableLiveData<String>()
     val logsSharingServerUrl = MutableLiveData<String>()
     val createEndToEndEncryptedConferences = MutableLiveData<Boolean>()
-    val enableVuMeters = MutableLiveData<Boolean>()
     val enableAdvancedCallStats = MutableLiveData<Boolean>()
     val pushCompatibleDomainsList = MutableLiveData<String>()
 
