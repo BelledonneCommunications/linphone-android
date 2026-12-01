@@ -410,15 +410,6 @@ class MainActivity : GenericActivity() {
                         Log.e("$TAG Can't start activity: $ise")
                     }
                 }
-            } else if (core.accountList.isEmpty()) {
-                Log.w("$TAG No account found, showing Assistant activity")
-                coreContext.postOnMainThread {
-                    try {
-                        startActivity(Intent(this, AssistantActivity::class.java))
-                    } catch (ise: IllegalStateException) {
-                        Log.e("$TAG Can't start activity: $ise")
-                    }
-                }
             }
         }
     }
@@ -468,6 +459,19 @@ class MainActivity : GenericActivity() {
 
     override fun onResume() {
         super.onResume()
+
+        coreContext.postOnCoreThread { core ->
+            if (core.accountList.isEmpty()) {
+                Log.w("$TAG No account found, showing Assistant activity")
+                coreContext.postOnMainThread {
+                    try {
+                        startActivity(Intent(this, AssistantActivity::class.java))
+                    } catch (ise: IllegalStateException) {
+                        Log.e("$TAG Can't start activity: $ise")
+                    }
+                }
+            }
+        }
 
         viewModel.enableAccountMonitoring(true)
         viewModel.updateMissingPermissionAlert()
