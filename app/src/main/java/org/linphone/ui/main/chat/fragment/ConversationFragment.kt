@@ -1370,6 +1370,8 @@ open class ConversationFragment : SlidingPaneChildFragment() {
 
         val bottomSheetBehavior = BottomSheetBehavior.from(binding.messageBottomSheet.root)
         bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
+        bottomSheetBehavior.isFitToContents = false
+        bottomSheetBehavior.halfExpandedRatio = 0.5f
 
         binding.messageBottomSheet.setHandleClickedListener {
             bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
@@ -1395,7 +1397,7 @@ open class ConversationFragment : SlidingPaneChildFragment() {
                         prepareBottomSheetForReactions(chatMessageModel)
                     }
 
-                    bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+                    bottomSheetBehavior.state = BottomSheetBehavior.STATE_HALF_EXPANDED
                 }
             }
         }
