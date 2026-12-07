@@ -542,7 +542,7 @@ class CoreContext
         @WorkerThread
         override fun onAccountAdded(core: Core, account: Account) {
             // Prevent this trigger when core is stopped/start in remote prov
-            if (core.globalState == GlobalState.Off) return
+            if (core.globalState != GlobalState.On) return
 
             Log.i(
                 "$TAG New account configured: [${account.params.identityAddress?.asStringUriOnly()}]"
@@ -564,6 +564,8 @@ class CoreContext
 
         @WorkerThread
         override fun onAccountRemoved(core: Core, account: Account) {
+            if (core.globalState != GlobalState.On) return
+
             Log.i("$TAG Account [${account.params.identityAddress?.asStringUriOnly()}] removed, clearing auth request dialog if needed")
             if (account.findAuthInfo() == digestAuthInfoPendingPasswordUpdate) {
                 Log.i("$TAG Removed account matches auth info pending password update, removing dialog")
@@ -785,6 +787,19 @@ class CoreContext
             )
         } else {
             Log.i("$TAG No configuration migration required")
+        }
+
+        if (core.defaultAccount == null) {
+            val accounts = core.accountList
+            if (accounts.isEmpty()) {
+                Log.w("$TAG Accounts list is currently empty")
+            } else {
+                val firstAccount = accounts.first()
+                Log.w(
+                    "$TAG No default account set but accounts list isn't empty, using first one with identity [${firstAccount.params.identityAddress?.asStringUriOnly()}]"
+                )
+                core.defaultAccount = firstAccount
+            }
         }
 
         contactsManager.onCoreStarted(core)
