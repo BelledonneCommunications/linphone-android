@@ -211,6 +211,13 @@ class CorePreferences
             config.setBool("ui", "use_proximity_sensor", value)
         }
 
+    @get:AnyThread @set:WorkerThread
+    var useTelecomManager: Boolean
+        get() = config.getBool("app", "use_telecom_manager", true)
+        set(value) {
+            config.setBool("app", "use_telecom_manager", value)
+        }
+
     // Conversation related
 
     @get:AnyThread @set:WorkerThread
