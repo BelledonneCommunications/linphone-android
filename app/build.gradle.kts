@@ -100,12 +100,13 @@ project.tasks.preBuild.dependsOn("linphoneSdkSource")
 
 android {
     namespace = "org.linphone"
-    compileSdk = 37 // Android 17 (Cinnamon Bun)
+    compileSdkVersion("android-37.2") // Android 17 QPR2 (Cinnamon Bun)
 
     defaultConfig {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
+
         versionCode = 602012 // 6.02.012
         versionName = "6.3.0-alpha"
 
