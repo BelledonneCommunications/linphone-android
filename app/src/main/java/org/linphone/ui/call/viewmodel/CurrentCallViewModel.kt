@@ -726,7 +726,9 @@ class CurrentCallViewModel
             var speakerFound = false
             val audioDevices = core.audioDevices
             val currentDevice = currentCall.outputAudioDevice
-            Log.i("$TAG Currently used output audio device is [${currentDevice?.deviceName} (${currentDevice?.type}])")
+            val currentDeviceType = currentDevice?.type
+            val currentDeviceName = currentDevice?.deviceName
+            Log.i("$TAG Currently used output audio device is [$currentDeviceName} ($currentDeviceType])")
 
             val list = arrayListOf<AudioDeviceModel>()
             for (device in audioDevices) {
@@ -743,7 +745,7 @@ class CurrentCallViewModel
                 }
 
                 val name = LinphoneUtils.getAudioDeviceName(device)
-                val isCurrentlyInUse = device.type == currentDevice?.type && device.deviceName == currentDevice.deviceName
+                val isCurrentlyInUse = device.type == currentDeviceType && device.deviceName == currentDeviceName
                 val model = AudioDeviceModel(device, name, device.type, isCurrentlyInUse, true) {
                     // onSelected
                     coreContext.postOnCoreThread {
