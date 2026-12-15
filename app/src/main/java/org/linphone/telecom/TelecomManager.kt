@@ -46,9 +46,6 @@ class TelecomManager
     constructor(context: Context) {
     companion object {
         private const val TAG = "[Telecom Manager]"
-
-        private val SAMSUNG_S23s =
-            arrayListOf("dm3q", "dm1q", "dm2q", "r11s", "r11q", "SC-52D", "SCG19", "SC-51D", "SCG24", "SCG20")
     }
 
     private val callsManager = CallsManager(context)
@@ -148,14 +145,19 @@ class TelecomManager
             }
         }
 
-        // Always set type to video (if enabled in Core) as it indicates that video is supported, not that it's being used at the time
-        // https://developer.android.com/reference/kotlin/androidx/core/telecom/CallAttributesCompat#CALL_TYPE_VIDEO_CALL()
         val type = if (!call.core.isVideoEnabled) {
+            Log.i("$TAG Video has been disabled completely at the Core level, using CALL_TYPE_AUDIO_CALL")
             CallAttributesCompat.CALL_TYPE_AUDIO_CALL
-        } else if (Build.DEVICE in SAMSUNG_S23s) {
-            Log.w("$TAG Samsung S23, S23 FE, S23+ or S23 Ultra detected [${Build.MODEL}], applying workaround to prevent no audio on earpiece issue")
+        } else if (Build.MANUFACTURER == "samsung") {
+            // Contrary to what is written below about CALL_TYPE_VIDEO_CALL, on Samsung devices it creates various issues:
+            // - For S23 series, it will prevent hearing sound on the earpiece when device is near the head ;
+            // - On at least S26 and Z Fold 8 devices, it will make notifications received during a call using the earpiece switch to loudspeaker for a second or two.
+            // It seems Samsung firmware behaves as if the call was actually in video mode and thus using the speaker.
+            Log.w("$TAG Samsung device detected using Build.MANUFACTURER [${Build.MANUFACTURER}], applying workaround to prevent various issues")
             CallAttributesCompat.CALL_TYPE_AUDIO_CALL
         } else {
+            // Always set type to video (if enabled in Core) as it indicates that video is supported, not that it's being used at the time
+            // https://developer.android.com/reference/kotlin/androidx/core/telecom/CallAttributesCompat#CALL_TYPE_VIDEO_CALL()
             CallAttributesCompat.CALL_TYPE_VIDEO_CALL
         }
 
