@@ -405,7 +405,7 @@
     <string name="conversation_menu_documents_files">Dokumente</string>
     <string name="conversation_no_media_found">Keine Medien gefunden…</string>
     <string name="conversation_no_document_found">Kein Dokument gefunden…</string>
-    <string name="conversation_end_to_end_encrypted_event_title">Ende-zu-Ende verschlüsselter Chat</string>
+    <string name="conversation_end_to_end_encrypted_event_title">Ende-zu-Ende verschlüsseltes Gespräch</string>
     <string name="conversation_end_to_end_encrypted_event_subtitle">Nachrichten in diesem Chat sind Ende-zu-Ende verschlüsselt. Nur Ihr Chatpartner kann sie entschlüsseln.</string>
     <string name="conversation_end_to_end_encrypted_bottom_sheet_title">Garantierte Vertraulichkeit</string>
     <string name="conversation_end_to_end_encrypted_bottom_sheet_message">Dank der End-to-End Verschlüsselungstechnologie in &appName; ist die Vertraulichkeit von Nachrichten, Anrufen und Meetings gewährleistet. Niemand kann die ausgetauschten Daten entschlüsseln, nicht einmal wir selbst.</string>
@@ -413,7 +413,7 @@
     <string name="conversation_warning_disabled_because_not_secured_subtitle">Zu Ihrer Sicherheit wurde diese Konversation deaktiviert.</string>
     <string name="conversation_maximum_number_of_attachments_reached">Maximale Anzahl an Anhängen erreicht!</string>
     <string name="conversation_dialog_set_subject">Chat-Betreff festlegen</string>
-    <string name="conversation_dialog_edit_subject">Chat-Betreff bearbeiten</string>
+    <string name="conversation_dialog_edit_subject">Gesprächsbetreff bearbeiten</string>
     <string name="conversation_dialog_subject_cant_be_empty_error">Betreff ist obligatorisch</string>
     <string name="conversation_dialog_subject_hint">Chat-Betreff</string>
     <string name="conversation_dialog_open_or_export_file_title">Datei öffnen oder exportieren?</string>
@@ -685,7 +685,7 @@
     <string name="assistant_forgotten_password"><u>Passwort vergessen?</u></string>
     <string name="call_zrtp_sas_validation_skip"><u>Überspringen</u></string>
     <string name="conversation_message_meeting_updated_label"><b>Das Besprechung wurde aktualisiert</b></string>
-    <string name="conversation_message_meeting_cancelled_label"><b>Das Besprechung wurde abgesagt</b></string>
+    <string name="conversation_message_meeting_cancelled_label"><b>Die Besprechung wurde abgesagt!</b></string>
     <string name="content_description_trusted_contact_icon">Kontakt ist vertrauenswürdig</string>
     <string name="content_description_not_trusted_contact_icon">Kontakt ist nicht vertrauenswürdig!</string>
     <string name="content_description_contact_online">Kontakt ist Online</string>
@@ -935,4 +935,5 @@
     <string name="history_list_filter_missed_calls">Verpasst</string>
     <string name="phone_number_copied_to_clipboard_toast">Telefonnummer in die Zwischenablage kopiert</string>
     <string name="settings_advanced_calls_proximity_sensor_title">Den Näherungssensor verwenden, um den Bildschirm auszuschalten, wenn man sich in der Nähe des Ohrs befindet</string>
+    <string name="settings_developer_disable_telecom_manager_title">Telecom Manager deaktivieren</string>
 </resources>

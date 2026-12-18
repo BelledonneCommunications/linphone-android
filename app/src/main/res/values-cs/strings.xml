@@ -943,4 +943,5 @@
     <string name="history_list_filter_all_calls">Všechny hovory</string>
     <string name="history_list_filter_missed_calls">Zmeškané</string>
     <string name="history_list_empty_missed_calls">Žádný zmeškaný hovor…</string>
+    <string name="settings_developer_disable_telecom_manager_title">Zakázat Telecom Manager</string>
 </resources>
