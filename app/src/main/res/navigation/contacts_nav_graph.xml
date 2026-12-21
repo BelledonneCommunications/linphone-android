@@ -56,6 +56,17 @@
         app:destination="@id/contactFragment"
         app:launchSingleTop="true" />
 
+    <action
+        android:id="@+id/action_global_contactFragment_animated"
+        app:destination="@id/contactFragment"
+        app:launchSingleTop="true"
+        app:popUpTo="@id/contactFragment"
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
+
     <fragment
         android:id="@+id/editContactFragment"
         android:name="org.linphone.ui.main.contacts.fragment.EditContactFragment"

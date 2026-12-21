@@ -19,6 +19,7 @@
  */
 package org.linphone.ui.main.meetings.fragment
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -148,13 +149,26 @@ class MeetingsListFragment : AbstractMainFragment() {
                 if (model.isCancelled) {
                     Log.w("$TAG Meeting with ID [${model.id}] is cancelled, can't show the details")
                 } else {
-                    Log.i("$TAG Show meeting with ID [${model.id}]")
-                    listViewModel.currentlyDisplayedItemId = model.id
-
                     if (findNavController().currentDestination?.id == R.id.meetingsListFragment) {
-                        sharedViewModel.displayedMeeting = model.conferenceInfo
-                        val action = MeetingFragmentDirections.actionGlobalMeetingFragment(model.id)
-                        binding.meetingsNavContainer.findNavController().navigate(action)
+                        if (
+                            model.id == listViewModel.currentlyDisplayedItemId &&
+                            binding.meetingsNavContainer.findNavController().currentDestination?.id == R.id.meetingFragment
+                        ) {
+                            Log.w("$TAG Meeting with ID [${model.id}] is already displayed, doing nothing")
+                        } else {
+                            Log.i("$TAG Show meeting with ID [${model.id}]")
+                            listViewModel.currentlyDisplayedItemId = model.id
+                            sharedViewModel.displayedMeeting = model.conferenceInfo
+                            val sw600dpLand =
+                                resources.configuration.smallestScreenWidthDp >= 600 &&
+                                        resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                            val action = if (sw600dpLand) {
+                                MeetingFragmentDirections.actionGlobalMeetingFragmentAnimated(model.id)
+                            } else {
+                                MeetingFragmentDirections.actionGlobalMeetingFragment(model.id)
+                            }
+                            binding.meetingsNavContainer.findNavController().navigate(action)
+                        }
                     }
                 }
             }

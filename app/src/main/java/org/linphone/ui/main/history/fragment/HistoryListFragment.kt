@@ -19,6 +19,7 @@
  */
 package org.linphone.ui.main.history.fragment
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -184,14 +185,23 @@ class HistoryListFragment : AbstractMainFragment() {
         adapter.callLogClickedEvent.observe(viewLifecycleOwner) {
             it.consume { model ->
                 val uri = model.id.orEmpty()
-                Log.i("$TAG Show details for call log with ID [$uri]")
-                listViewModel.currentlyDisplayedItemId = uri
+                if (
+                    uri == listViewModel.currentlyDisplayedItemId &&
+                    binding.historyNavContainer.findNavController().currentDestination?.id == R.id.historyFragment
+                ) {
+                    Log.w("$TAG Call log with URI [$uri] is already displayed, doing nothing")
+                } else if (uri.isNotEmpty()) {
+                    Log.i("$TAG Show details for call log with ID [$uri]")
+                    listViewModel.currentlyDisplayedItemId = uri
 
-                if (uri.isNotEmpty()) {
-                    val navController = binding.historyNavContainer.findNavController()
-                    val action =
+                    val sw600dpLand = resources.configuration.smallestScreenWidthDp >= 600 &&
+                            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                    val action = if (sw600dpLand) {
+                        HistoryFragmentDirections.actionGlobalHistoryFragmentAnimated(uri)
+                    } else {
                         HistoryFragmentDirections.actionGlobalHistoryFragment(uri)
-                    navController.navigate(action)
+                    }
+                    binding.historyNavContainer.findNavController().navigate(action)
                 }
             }
         }

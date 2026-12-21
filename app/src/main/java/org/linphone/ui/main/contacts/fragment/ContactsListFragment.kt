@@ -23,6 +23,7 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.os.Bundle
 import android.provider.ContactsContract
 import android.view.Gravity
@@ -217,7 +218,15 @@ class ContactsListFragment : AbstractMainFragment() {
 
         sharedViewModel.showContactEvent.observe(viewLifecycleOwner) {
             it.consume { refKey ->
-                showContact(refKey)
+                if (
+                    refKey == listViewModel.currentlyDisplayedItemId &&
+                    binding.contactsNavContainer.findNavController().currentDestination?.id == R.id.contactFragment
+                ) {
+                    Log.w("$TAG Friend with ID [$refKey] is already displayed, doing nothing")
+                } else {
+                    Log.i("$TAG Showing friend with ID [$refKey]")
+                    showContact(refKey)
+                }
             }
         }
 
@@ -342,17 +351,31 @@ class ContactsListFragment : AbstractMainFragment() {
 
         adapter.favouriteContactClickedEvent.observe(viewLifecycleOwner) {
             it.consume { model ->
-                sharedViewModel.displayedFriend = model.friend
-                allContactsAdapter.resetSelection()
-                showContact(model.id)
-                highlightSelectedContactIfAny()
+                if (
+                    model.id == listViewModel.currentlyDisplayedItemId &&
+                    binding.contactsNavContainer.findNavController().currentDestination?.id == R.id.contactFragment
+                ) {
+                    Log.w("$TAG Friend with ID [${model.id}] is already displayed, doing nothing")
+                } else {
+                    sharedViewModel.displayedFriend = model.friend
+                    allContactsAdapter.resetSelection()
+                    showContact(model.id)
+                    highlightSelectedContactIfAny()
+                }
             }
         }
 
         adapter.contactClickedEvent.observe(viewLifecycleOwner) {
             it.consume { model ->
-                sharedViewModel.displayedFriend = model.friend
-                showContact(model.id)
+                if (
+                    model.id == listViewModel.currentlyDisplayedItemId &&
+                    binding.contactsNavContainer.findNavController().currentDestination?.id == R.id.contactFragment
+                ) {
+                    Log.w("$TAG Friend with ID [${model.id}] is already displayed, doing nothing")
+                } else {
+                    sharedViewModel.displayedFriend = model.friend
+                    showContact(model.id)
+                }
             }
         }
     }
@@ -361,11 +384,14 @@ class ContactsListFragment : AbstractMainFragment() {
         Log.i("$TAG Displaying contact with ref key [$id]")
         listViewModel.currentlyDisplayedItemId = id
 
-        val navController = binding.contactsNavContainer.findNavController()
-        val action = ContactFragmentDirections.actionGlobalContactFragment(
-            id
-        )
-        navController.navigate(action)
+        val sw600dpLand = resources.configuration.smallestScreenWidthDp >= 600 &&
+                resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val action = if (sw600dpLand) {
+            ContactFragmentDirections.actionGlobalContactFragmentAnimated(id)
+        } else {
+            ContactFragmentDirections.actionGlobalContactFragment(id)
+        }
+        binding.contactsNavContainer.findNavController().navigate(action)
     }
 
     private fun shareContact(name: String, file: File) {
