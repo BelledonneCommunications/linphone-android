@@ -229,6 +229,18 @@ abstract class AbstractMainFragment : GenericMainFragment() {
             Log.d("$TAG Sliding Pane is ${if (slideable) "slideable" else "flat"}")
         }
 
+        slidingPane.addPanelSlideListener(object : SlidingPaneLayout.PanelSlideListener {
+            override fun onPanelSlide(panel: View, slideOffset: Float) {
+            }
+
+            override fun onPanelOpened(panel: View) {
+            }
+
+            override fun onPanelClosed(panel: View) {
+                onSlidingPaneClosed()
+            }
+        })
+
         sharedViewModel.closeSlidingPaneEvent.observe(
             viewLifecycleOwner
         ) {
@@ -236,7 +248,6 @@ abstract class AbstractMainFragment : GenericMainFragment() {
                 if (slidingPane.isSlideable) {
                     Log.d("$TAG Closing sliding pane")
                     ensureNavigationBarIsVisible()
-                    onSlidingPaneClosed()
 
                     if (!slidingPane.closePane()) {
                         Log.d("$TAG Failed to close sliding pane!")
