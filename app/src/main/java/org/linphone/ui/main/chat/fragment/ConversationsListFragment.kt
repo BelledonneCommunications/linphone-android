@@ -20,6 +20,7 @@
 package org.linphone.ui.main.chat.fragment
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -188,9 +189,16 @@ class ConversationsListFragment : AbstractMainFragment() {
 
         adapter.conversationClickedEvent.observe(viewLifecycleOwner) {
             it.consume { model ->
-                Log.i("$TAG Show conversation with ID [${model.id}]")
-                sharedViewModel.displayedChatRoom = model.chatRoom
-                sharedViewModel.showConversationEvent.value = Event(model.id)
+                if (
+                    model.chatRoom == sharedViewModel.displayedChatRoom &&
+                    binding.chatNavContainer.findNavController().currentDestination?.id == R.id.conversationFragment
+                ) {
+                    Log.w("$TAG Conversation with ID [${model.id}] is already displayed, doing nothing")
+                } else {
+                    Log.i("$TAG Show conversation with ID [${model.id}]")
+                    sharedViewModel.displayedChatRoom = model.chatRoom
+                    sharedViewModel.showConversationEvent.value = Event(model.id)
+                }
             }
         }
 
@@ -272,7 +280,13 @@ class ConversationsListFragment : AbstractMainFragment() {
                 Log.i("$TAG Navigating to conversation fragment with ID [$conversationId]")
                 listViewModel.currentlyDisplayedItemId = conversationId
 
-                val action = ConversationFragmentDirections.actionGlobalConversationFragment(conversationId)
+                val sw600dpLand = resources.configuration.smallestScreenWidthDp >= 600 &&
+                        resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                val action = if (sw600dpLand) {
+                    ConversationFragmentDirections.actionGlobalConversationFragmentAnimated(conversationId)
+                } else {
+                    ConversationFragmentDirections.actionGlobalConversationFragment(conversationId)
+                }
                 binding.chatNavContainer.findNavController().navigate(action)
             }
         }

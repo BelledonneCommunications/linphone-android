@@ -39,6 +39,17 @@
         app:destination="@id/meetingFragment"
         app:launchSingleTop="true"/>
 
+    <action
+        android:id="@+id/action_global_meetingFragment_animated"
+        app:destination="@id/meetingFragment"
+        app:launchSingleTop="true"
+        app:popUpTo="@id/meetingFragment"
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right"/>
+
     <fragment
         android:id="@+id/editMeetingFragment"
         android:name="org.linphone.ui.main.meetings.fragment.EditMeetingFragment"
