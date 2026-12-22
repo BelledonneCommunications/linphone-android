@@ -37,7 +37,7 @@ if (crashlyticsAvailable) {
     println("Crashlytics has been disabled because either google-services.json file wasn't found or local Linphone SDK build folder isn't configured")
 }
 
-var gitVersion = "6.2.12"
+var gitVersion = "6.2.13"
 var gitBranch = ""
 try {
     val gitDescribe = ProcessBuilder()
@@ -106,8 +106,8 @@ android {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
-        versionCode = 602012 // 6.02.012
-        versionName = "6.2.12"
+        versionCode = 602013 // 6.02.013
+        versionName = "6.2.13"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
