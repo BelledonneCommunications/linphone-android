@@ -17,6 +17,21 @@ Group changes to describe their impact on the project, as follows:
 - Call Redirection Service APIs allowing to redirect a GSM call to a SIP address via Linphone
 - Keep menu button highlight while popup window is visible
 
+## [6.2.13] - 2026-12-22
+
+### Added
+
+- Added slide in/out animations for child fragments when device is in sw600dp-land
+
+### Changed
+
+- Never advertise call as video on Samsung devices in Telecom Manager to workaround various issues
+- Prevent a child fragment from being re-opened when it's already visible
+
+### Fixed
+
+- Fixed item in list still highlighted after closing child fragment if it was done before it was fully opened
+
 ## [6.2.12] - 2026-12-11
 
 ### Added
