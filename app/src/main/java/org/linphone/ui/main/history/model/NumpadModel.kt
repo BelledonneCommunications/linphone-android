@@ -19,6 +19,8 @@
  */
 package org.linphone.ui.main.history.model
 
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.provider.Settings
 import android.provider.Settings.SettingNotFoundException
 import android.view.View
@@ -43,6 +45,30 @@ open class NumpadModel
 ) {
     companion object {
         private const val TAG = "[Numpad Model]"
+
+        // Long enough to be heard on a quick tap, short enough not to overlap the next digit
+        private const val LOCAL_TONE_DURATION_MS = 120
+        private const val LOCAL_TONE_VOLUME = 80
+
+        // Used to play digits tones while not in call: unlike Core.playDtmf() it doesn't open
+        // a new audio stream for each digit, so no tone is missed when typing quickly
+        private val toneGenerator: ToneGenerator? by lazy {
+            try {
+                ToneGenerator(AudioManager.STREAM_DTMF, LOCAL_TONE_VOLUME)
+            } catch (re: RuntimeException) {
+                Log.e("$TAG Failed to create tone generator, will use Core to play DTMFs: $re")
+                null
+            }
+        }
+
+        private fun getToneForDigit(digit: Char): Int? {
+            return when (digit) {
+                in '0'..'9' -> ToneGenerator.TONE_DTMF_0 + (digit - '0')
+                '*' -> ToneGenerator.TONE_DTMF_S
+                '#' -> ToneGenerator.TONE_DTMF_P
+                else -> null
+            }
+        }
     }
 
     val digits = MutableLiveData<String>()
@@ -147,6 +173,14 @@ open class NumpadModel
     private fun startPlayingDtmf(dtmf: String) {
         if (dtmf.isEmpty() || (!inCallNumpad && !systemPolicyAllowsDtmf)) return
 
+        if (!inCallNumpad) {
+            val tone = getToneForDigit(dtmf[0])
+            if (tone != null && toneGenerator?.startTone(tone, LOCAL_TONE_DURATION_MS) == true) {
+                Log.i("$TAG Playing tone for digit [$dtmf] using tone generator")
+                return
+            }
+        }
+
         coreContext.postOnCoreThread { core ->
             Log.i("$TAG Start playing DTMF [$dtmf]")
             core.playDtmf(dtmf[0], -1)
@@ -156,6 +190,8 @@ open class NumpadModel
     @UiThread
     private fun stopPlayingDtmf(dtmf: String) {
         if (dtmf.isEmpty() || (!inCallNumpad && !systemPolicyAllowsDtmf)) return
+        // Tone generator stops by itself after LOCAL_TONE_DURATION_MS
+        if (!inCallNumpad && toneGenerator != null) return
 
         coreContext.postOnCoreThread { core ->
             Log.i("$TAG Stop playing DTMF [$dtmf]")
